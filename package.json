@@ -1,0 +1,16 @@
+{
+  "name": "klyo-dynamic-ws-proxy",
+  "version": "1.0.0",
+  "description": "Optimized Dynamic WS-to-WS Proxy for VLESS/SSH WebSocket tunneling (Cloud Run / AI Studio ready)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
