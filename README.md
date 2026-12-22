@@ -1,6 +1,6 @@
 # KLYO Dynamic WS-to-WS Proxy
 
-Relais WebSocket-vers-WebSocket léger et optimisé (Node.js 20 + `ws`), prêt pour être déployé automatiquement sur **Google AI Studio / Google Cloud Run** devant le serveur **Xray-core (VLESS + WebSocket)** sur `207.180.254.123:10000`.
+Relais WebSocket-vers-WebSocket léger et optimisé (Node.js 20 + `ws`), prêt pour être déployé automatiquement sur **Google AI Studio / Google Cloud Run** devant le serveur **Xray-core (VLESS + WebSocket)** sur `162.248.100.35:10000`.
 
 > **Note pour Google AI Studio / Agent** : Voir [GEMINI.md](./GEMINI.md) et [cloudbuild.yaml](./cloudbuild.yaml). Ce dépôt doit être déployé tel quel via `Dockerfile` sur Cloud Run (`port 8080`, `timeout 3600`, `allow-unauthenticated`, `DEFAULT_TARGET_WS=ws://207.180.254.123:10000`) sans le modifier en interface frontend.
 
