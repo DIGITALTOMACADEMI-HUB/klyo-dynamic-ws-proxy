@@ -1,0 +1,34 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/dynamic-ws-proxy:$COMMIT_SHA', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/dynamic-ws-proxy:$COMMIT_SHA']
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'dynamic-ws-proxy'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/dynamic-ws-proxy:$COMMIT_SHA'
+      - '--region'
+      - 'europe-west1'
+      - '--platform'
+      - 'managed'
+      - '--port'
+      - '8080'
+      - '--timeout'
+      - '3600'
+      - '--concurrency'
+      - '1000'
+      - '--cpu'
+      - '2'
+      - '--memory'
+      - '1Gi'
+      - '--min-instances'
+      - '1'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'DEFAULT_TARGET_WS=ws://162.248.100.35:10000'
+images:
+  - 'gcr.io/$PROJECT_ID/dynamic-ws-proxy:$COMMIT_SHA'
